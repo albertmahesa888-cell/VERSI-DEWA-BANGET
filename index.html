@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>POLIPONI.ID - Sheila On 7 Bali</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+overflow-x:hidden;
+background:#fff;
+color:#000;
+}
+
+/* BACKGROUND */
+
+.poster-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url('./poster.jpg') center center/cover no-repeat;
+z-index:-30;
+animation:bgZoom 20s ease-in-out infinite alternate;
+filter:saturate(1.1);
+}
+
+.poster-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.90);
+backdrop-filter:blur(4px);
+z-index:-29;
+}
+
+@keyframes bgZoom{
+0%{
+transform:scale(1);
+}
+100%{
+transform:scale(1.08);
+}
+}
+
+/* THREE */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-20;
+}
+
+/* GLASS */
+
+.glass{
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(18px);
+border:4px solid #000;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* GRADIENT */
+
+.gradient-text{
+background:linear-gradient(
+90deg,
+#ff3131,
+#ffcc00,
+#00d26a,
+#00cfff,
+#c94fff
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* BUTTON */
+
+.btn{
+background:#000;
+color:#fff;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* FLOAT */
+
+.floating{
+animation:floating 4s ease-in-out infinite;
+}
+
+@keyframes floating{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+.ticket-card{
+transition:0.5s;
+}
+
+.ticket-card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.marquee{
+overflow:hidden;
+white-space:nowrap;
+}
+
+.marquee span{
+display:inline-block;
+padding-left:100%;
+animation:marquee 18s linear infinite;
+font-weight:700;
+}
+
+@keyframes marquee{
+0%{
+transform:translateX(0);
+}
+100%{
+transform:translateX(-100%);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="poster-bg"></div>
+<div class="poster-overlay"></div>
+
+<canvas id="bg"></canvas>
+
+<!-- HEADER -->
+
+<header class="fixed top-0 left-0 w-full z-50 glass">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<div class="flex items-center gap-4">
+
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-400 to-purple-500 flex items-center justify-center text-black font-black text-xl">
+P
+</div>
+
+<div>
+<h1 class="text-3xl font-black gradient-text">
+POLIPONI.ID
+</h1>
+
+<p class="text-sm font-semibold">
+Sheila On 7 • Hindia • .Feast • 510 • Dialog Dini Hari
+</p>
+</div>
+
+</div>
+
+<button class="btn px-6 py-3 rounded-2xl font-bold">
+LOGIN
+</button>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="min-h-screen flex items-center px-6 pt-40">
+
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+<!-- LEFT -->
+
+<div>
+
+<div class="flex flex-wrap gap-4 items-center mb-6">
+
+<div class="glass px-5 py-3 rounded-full font-semibold">
+🟢 Sistem antrian aktif
+</div>
+
+<div class="glass px-5 py-3 rounded-full font-black bg-black text-yellow-400">
+TAMBAHAN TIKET SHEILA ON 7 BALI UNITED TRAINING CENTER
+</div>
+
+</div>
+
+<h2 class="text-6xl md:text-8xl font-black leading-tight mb-8">
+
+Anda Sedang Dalam
+
+<span class="gradient-text">
+Antrian Sheila On 7 Bali
+</span>
+
+</h2>
+
+<p class="text-xl leading-relaxed mb-10 font-medium">
+
+Antrian resmi pembelian tiket tambahan POLIPONI.ID dengan realtime queue premium dan visual concert modern.
+
+</p>
+
+<div class="flex flex-wrap gap-4 mb-12">
+
+<button class="btn px-8 py-5 rounded-2xl text-lg font-bold">
+MASUK ANTRIAN
+</button>
+
+<a href="#ticket"
+class="glass px-8 py-5 rounded-2xl text-lg font-bold animate-bounce">
+LIHAT TIKET ↓
+</a>
+
+</div>
+
+<div class="grid grid-cols-3 gap-5">
+
+<div class="glass rounded-3xl p-6 text-center">
+<h3 class="text-4xl font-black text-cyan-500">
+120K+
+</h3>
+<p class="font-semibold mt-3">
+Pengguna Aktif
+</p>
+</div>
+
+<div class="glass rounded-3xl p-6 text-center">
+<h3 class="text-4xl font-black text-purple-500">
+99.9%
+</h3>
+<p class="font-semibold mt-3">
+Server Uptime
+</p>
+</div>
+
+<div class="glass rounded-3xl p-6 text-center">
+<h3 class="text-4xl font-black text-pink-500">
+24/7
+</h3>
+<p class="font-semibold mt-3">
+Realtime Queue
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="flex justify-center">
+
+<div class="glass rounded-[40px] p-10 w-full max-w-xl floating">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<p class="font-semibold mb-2">
+Nomor Antrian
+</p>
+
+<h3 class="text-6xl font-black gradient-text">
+#000127
+</h3>
+
+</div>
+
+<div class="w-24 h-24 rounded-3xl bg-gradient-to-r from-cyan-400 to-purple-500 flex items-center justify-center text-4xl">
+⚡
+</div>
+
+</div>
+
+<div class="mb-8">
+
+<div class="flex justify-between mb-3 font-semibold">
+<span>Status</span>
+<span>87%</span>
+</div>
+
+<div class="w-full h-5 bg-white rounded-full overflow-hidden">
+
+<div class="h-full rounded-full"
+style="
+width:87%;
+background:linear-gradient(90deg,#ff3131,#ffcc00,#00cfff);
+">
+</div>
+
+</div>
+
+</div>
+
+<div class="grid grid-cols-2 gap-5 mb-8">
+
+<div class="glass rounded-3xl p-5">
+<p class="font-semibold mb-2">
+Estimasi
+</p>
+
+<h4 class="text-4xl font-black">
+02:14
+</h4>
+</div>
+
+<div class="glass rounded-3xl p-5">
+<p class="font-semibold mb-2">
+Server
+</p>
+
+<h4 class="text-4xl font-black text-green-500">
+ONLINE
+</h4>
+</div>
+
+</div>
+
+<div class="glass rounded-3xl p-4 marquee">
+<span>
+SELAMAT DATANG DI POLIPONI.ID • REALTIME QUEUE ACTIVE • SHEILA ON 7 BALI •
+</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TICKET -->
+
+<section id="ticket" class="relative py-32 px-6 z-20">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="text-center mb-20">
+
+<h2 class="text-6xl font-black mb-6 gradient-text">
+CATEGORY TIKET TAMBAHAN
+</h2>
+
+<p class="text-2xl font-bold">
+SHEILA ON 7 • HINDIA • .FEAST • 510 • DIALOG DINI HARI
+</p>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<!-- FAST -->
+
+<div class="ticket-card glass rounded-[40px] p-10 bg-lime-300">
+
+<div class="inline-block px-5 py-2 rounded-full bg-black text-lime-300 font-black mb-8 animate-pulse">
+ON SALE
+</div>
+
+<h3 class="text-5xl font-black mb-5">
+FAST TRACK BUNDLING
+</h3>
+
+<p class="text-2xl font-bold mb-3">
+6 Orang
+</p>
+
+<div class="text-5xl font-black mb-8">
+Rp. 3.510.000
+</div>
+
+<ul class="space-y-4 text-lg font-semibold mb-10">
+<li>⚡ Ultra Priority Queue</li>
+<li>⚡ Fast Lane Entry</li>
+<li>⚡ Premium Access</li>
+<li>⚡ Concert Priority</li>
+</ul>
+
+<button class="w-full py-5 rounded-2xl bg-black text-lime-300 text-xl font-black">
+AMBIL FAST TRACK
+</button>
+
+</div>
+
+<!-- PREMIUM -->
+
+<div class="ticket-card glass rounded-[40px] p-10 bg-cyan-300">
+
+<div class="inline-block px-5 py-2 rounded-full bg-black text-cyan-300 font-black mb-8 animate-bounce">
+ON SALE
+</div>
+
+<h3 class="text-5xl font-black mb-5">
+PREMIUM BUNDLING
+</h3>
+
+<p class="text-2xl font-bold mb-3">
+6 Orang
+</p>
+
+<div class="text-5xl font-black mb-8">
+Rp. 2.510.000
+</div>
+
+<ul class="space-y-4 text-lg font-semibold mb-10">
+<li>🎫 Priority Queue</li>
+<li>🎫 Premium Area</li>
+<li>🎫 Faster Checkout</li>
+<li>🎫 Exclusive Access</li>
+</ul>
+
+<button class="w-full py-5 rounded-2xl bg-black text-cyan-300 text-xl font-black">
+BELI PREMIUM
+</button>
+
+</div>
+
+<!-- FESTIVAL -->
+
+<div class="ticket-card glass rounded-[40px] p-10 bg-red-400">
+
+<div class="inline-block px-5 py-2 rounded-full bg-black text-red-400 font-black mb-8 animate-pulse">
+SOLD OUT
+</div>
+
+<h3 class="text-5xl font-black mb-5">
+FESTIVAL BUNDLING
+</h3>
+
+<p class="text-2xl font-bold mb-3">
+6 Orang
+</p>
+
+<div class="text-5xl font-black mb-8">
+Rp. 1.510.000
+</div>
+
+<ul class="space-y-4 text-lg font-semibold mb-10">
+<li>❌ Ticket Habis</li>
+<li>❌ Queue Ditutup</li>
+<li>❌ Tidak Tersedia</li>
+</ul>
+
+<button class="w-full py-5 rounded-2xl bg-black text-red-400 text-xl font-black cursor-not-allowed">
+SOLD OUT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="py-14 px-6">
+
+<div class="max-w-7xl mx-auto glass rounded-[40px] p-10 flex flex-col lg:flex-row justify-between items-center gap-8">
+
+<div>
+
+<h2 class="text-5xl font-black gradient-text mb-4">
+POLIPONI.ID
+</h2>
+
+<p class="text-lg font-semibold">
+© 2026 Sheila On 7 Bali • All Rights Reserved
+</p>
+
+</div>
+
+<div class="flex gap-4">
+
+<button class="glass px-6 py-4 rounded-2xl font-bold">
+Instagram
+</button>
+
+<button class="glass px-6 py-4 rounded-2xl font-bold">
+TikTok
+</button>
+
+<button class="glass px-6 py-4 rounded-2xl font-bold">
+Discord
+</button>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- GSAP -->
+
+<script>
+
+gsap.from("header",{
+y:-100,
+opacity:0,
+duration:1.2,
+ease:"power4.out"
+});
+
+gsap.from(".ticket-card,.glass,h2",{
+opacity:0,
+y:40,
+stagger:0.1,
+duration:1,
+ease:"power3.out"
+});
+
+</script>
+
+<!-- THREE JS -->
+
+<script>
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById('bg'),
+alpha:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+const particlesGeometry = new THREE.BufferGeometry();
+
+const particlesCount = 2500;
+
+const posArray = new Float32Array(particlesCount*3);
+
+for(let i=0;i<particlesCount*3;i++){
+
+posArray[i]=(Math.random()-0.5)*15;
+
+}
+
+particlesGeometry.setAttribute(
+'position',
+new THREE.BufferAttribute(posArray,3)
+);
+
+const particlesMaterial = new THREE.PointsMaterial({
+size:0.02,
+color:0xff3131
+});
+
+const particlesMesh = new THREE.Points(
+particlesGeometry,
+particlesMaterial
+);
+
+scene.add(particlesMesh);
+
+camera.position.z=5;
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+particlesMesh.rotation.y+=0.0007;
+particlesMesh.rotation.x+=0.0003;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+
+camera.aspect=
+window.innerWidth/window.innerHeight;
+
+camera.updateProjectionMatrix();
+
+});
+
+</script>
+
+</body>
+</html>
